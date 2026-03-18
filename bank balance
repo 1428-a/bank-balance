@@ -1,0 +1,45 @@
+<html>
+<html>
+<head>
+    <title>Bank App</title>
+</head>
+<body>
+
+    <h2>Simple Bank Application</h2>
+
+    Enter Amount: 
+    <input type="number" id="amount"><br><br>
+
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="checkBalance()">Check Balance</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        let balance = 0;
+
+        function deposit() {
+            let amt = parseInt(document.getElementById("amount").value);
+            balance = balance + amt;
+            document.getElementById("result").innerText = "Deposited: " + amt;
+        }
+
+        function withdraw() {
+            let amt = parseInt(document.getElementById("amount").value);
+
+            if (amt > balance) {
+                document.getElementById("result").innerText = "Insufficient Balance!";
+            } else {
+                balance = balance - amt;
+                document.getElementById("result").innerText = "Withdrawn: " + amt;
+            }
+        }
+
+        function checkBalance() {
+            document.getElementById("result").innerText = "Current Balance: " + balance;
+        }
+    </script>
+
+</body>
+</html>
